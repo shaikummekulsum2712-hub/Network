@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Search Visualizer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span class="logoMark">◈</span> INTERNET<span class="neon">/</span>EXPLORER</div>
+  <div class="topRight"><span class="liveDot"></span> INTERACTIVE NETWORK LAB</div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow">FROM KEYSTROKE TO SEARCH RESULTS</div>
+    <h1>Where does your<br><span class="gradient">search actually go?</span></h1>
+    <p>Type a search. Then walk through the journey one step at a time — from your browser, through networks and servers, and back again.</p>
+  </section>
+
+  <section class="control panel">
+    <div class="controlGrid">
+      <div class="field">
+        <label>SEARCH PLATFORM</label>
+        <div class="engineSwitch">
+          <button class="engine active" data-engine="google">Google</button>
+          <button class="engine" data-engine="youtube">YouTube</button>
+        </div>
+      </div>
+      <div class="field queryField">
+        <label>WHAT DO YOU WANT TO SEARCH?</label>
+        <div class="searchRow">
+          <input id="query" value="how do airplanes fly" maxlength="90">
+          <button id="start" class="primary">START JOURNEY <span>↗</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="controlHint">This is a guided, technically grounded simulation. The DNS lookup is performed live; the internal search-engine processing is an explanatory model, not Google's private infrastructure.</div>
+  </section>
+
+  <section id="workspace" class="workspace hidden">
+    <div class="progressHead">
+      <div><div class="eyebrow">YOUR SEARCH JOURNEY</div><h2 id="stepTitle">Your browser prepares the request</h2></div>
+      <div class="stepCounter"><span id="stepNo">01</span><i>/</i><span id="stepTotal">10</span></div>
+    </div>
+    <div class="progressTrack"><div id="progressBar"></div></div>
+
+    <div class="mainGrid">
+      <div class="visual panel">
+        <div class="panelTop"><span>NETWORK MAP</span><span id="mapStatus" class="status">READY</span></div>
+        <div class="map" id="map">
+          <svg class="connections" viewBox="0 0 700 330" preserveAspectRatio="none">
+            <path d="M90 165 L225 165 L355 165 L490 165 L615 165" class="routeLine"/>
+            <path d="M355 165 L355 65 L490 65" class="routeLine faint"/>
+            <path d="M490 165 L490 265 L615 265" class="routeLine faint"/>
+            <circle cx="90" cy="165" r="4" class="routeDot"/>
+            <circle cx="225" cy="165" r="4" class="routeDot"/>
+            <circle cx="355" cy="165" r="4" class="routeDot"/>
+            <circle cx="490" cy="165" r="4" class="routeDot"/>
+            <circle cx="615" cy="165" r="4" class="routeDot"/>
+          </svg>
+          <div class="mapNode client" id="nClient"><div class="nodeIcon">▣</div><b>YOUR DEVICE</b><small>Browser</small></div>
+          <div class="mapNode router" id="nRouter"><div class="nodeIcon">⌁</div><b>WI-FI ROUTER</b><small>Local network</small></div>
+          <div class="mapNode internet" id="nInternet"><div class="nodeIcon">◎</div><b>INTERNET</b><small>Many networks</small></div>
+          <div class="mapNode edge" id="nEdge"><div class="nodeIcon">⬡</div><b>EDGE / SERVER</b><small>Platform infrastructure</small></div>
+          <div class="mapNode index" id="nIndex"><div class="nodeIcon">▤</div><b>SEARCH INDEX</b><small>Stored web information</small></div>
+          <div class="packet" id="packet">▰</div>
+          <div class="mapCaption" id="mapCaption">Your device is ready.</div>
+        </div>
+        <div class="legend"><span><i class="key cyan"></i> Request path</span><span><i class="key pink"></i> Response path</span><span><i class="key yellow"></i> DNS lookup</span></div>
+      </div>
+
+      <div class="explain panel">
+        <div class="panelTop"><span>WHAT IS HAPPENING?</span><span id="kind" class="tag">CLIENT</span></div>
+        <div class="explainIcon" id="explainIcon">⌨</div>
+        <h3 id="explainTitle">Your browser prepares the request</h3>
+        <p id="explainText"></p>
+        <div class="whyBox"><div class="eyebrow">WHY THIS STEP MATTERS</div><p id="whyText"></p></div>
+        <div class="navButtons">
+          <button id="back" class="secondary">← BACK</button>
+          <button id="next" class="primary">NEXT STEP →</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="packetPanel panel">
+      <div class="packetHeader">
+        <div><div class="eyebrow">PACKET / MESSAGE INSPECTOR</div><h2>What is actually being sent?</h2></div>
+        <span class="tag" id="packetType">BROWSER DATA</span>
+      </div>
+      <div class="packetIntro" id="packetIntro">Select a step to inspect the information at that point in the journey.</div>
+      <div class="layers" id="layers"></div>
+      <div class="visibility" id="visibility"></div>
+    </section>
+
+    <section class="conceptStrip">
+      <div class="concept"><span>01</span><b>Local network</b><p>Your device first reaches its router. Wi-Fi is only the local link.</p></div>
+      <div class="concept"><span>02</span><b>Internet routing</b><p>Routers forward IP packets between networks using destination IPs.</p></div>
+      <div class="concept"><span>03</span><b>Application</b><p>The search platform reads the query after secure traffic is decrypted at its endpoint.</p></div>
+    </section>
+
+    <div class="finish panel hidden" id="finish">
+      <div class="finishIcon">✓</div><div><div class="eyebrow">JOURNEY COMPLETE</div><h2>Your search results made it back.</h2><p>You entered a query, your device found a destination, a secure request reached the platform, and a response returned for the browser to display.</p></div>
+      <button id="restart" class="secondary">REPLAY JOURNEY ↺</button>
+    </div>
+  </section>
+
+  <section class="introCards" id="introCards">
+    <div class="miniCard"><span class="miniIcon cyanText">⌕</span><b>Follow the request</b><p>See the stages in order instead of watching everything happen instantly.</p></div>
+    <div class="miniCard"><span class="miniIcon pinkText">▤</span><b>Inspect the packet</b><p>Open each layer to see addresses, ports, headers and payload examples.</p></div>
+    <div class="miniCard"><span class="miniIcon yellowText">◉</span><b>Know who sees what</b><p>Understand what the router, ISP, and search platform can and cannot read.</p></div>
+  </section>
+
+  <footer><span>INTERNET/EXPLORER</span><span>LEARN THE JOURNEY · NOT JUST THE DEFINITIONS</span></footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
